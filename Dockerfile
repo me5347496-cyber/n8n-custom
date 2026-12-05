@@ -1,14 +1,12 @@
 
-FROM n8nio/n8n:2.49.6-debian
+FROM n8nio/n8n:2.49.6
 
 USER root
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
     tesseract-ocr \
-    tesseract-ocr-ara \
-    tesseract-ocr-eng \
-    poppler-utils \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    tesseract-ocr-data-ara \
+    tesseract-ocr-data-eng \
+    poppler-utils
 
 USER node
